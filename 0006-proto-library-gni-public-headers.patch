@@ -1,0 +1,22 @@
+--- a/common-mk/proto_library.gni
++++ b/common-mk/proto_library.gni
+@@ -239,11 +239,16 @@
+       all_dependent_configs += invoker.all_dependent_configs
+     }
+ 
+-    sources = get_target_outputs(":${action_name}")
++    _proto_outputs = get_target_outputs(":${action_name}")
++    sources = filter_exclude(_proto_outputs, [ "*.h" ])
++    public = filter_include(_proto_outputs, [ "*.h" ])
+     include_dirs = [ "${root_gen_dir}/${proto_out_dir}" ]
+-    deps = [ ":${action_name}" ]
++    if (!defined(public_deps)) {
++      public_deps = []
++    }
++    public_deps += [ ":${action_name}" ]
+     if (defined(invoker.deps)) {
+-      deps += invoker.deps
++      deps = invoker.deps
+     }
+ 
+     cflags_cc = [

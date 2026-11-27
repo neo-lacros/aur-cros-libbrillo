@@ -1,0 +1,10 @@
+--- a/brillo/strings/string_utils.h
++++ b/brillo/strings/string_utils.h
+@@ -5,6 +5,7 @@
+ #ifndef LIBBRILLO_BRILLO_STRINGS_STRING_UTILS_H_
+ #define LIBBRILLO_BRILLO_STRINGS_STRING_UTILS_H_
+ 
++#include <cstdint>
+ #include <optional>
+ #include <string>
+ #include <string_view>

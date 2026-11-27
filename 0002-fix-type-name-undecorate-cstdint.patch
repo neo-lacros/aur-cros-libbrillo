@@ -1,0 +1,9 @@
+--- a/brillo/type_name_undecorate.h
++++ b/brillo/type_name_undecorate.h
+@@ -5,6 +5,7 @@
+ #ifndef LIBBRILLO_BRILLO_TYPE_NAME_UNDECORATE_H_
+ #define LIBBRILLO_BRILLO_TYPE_NAME_UNDECORATE_H_
+ 
++#include <cstdint>
+ #include <string>
+ #include <typeinfo>

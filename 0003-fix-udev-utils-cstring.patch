@@ -1,0 +1,10 @@
+--- a/brillo/udev/utils.cc
++++ b/brillo/udev/utils.cc
+@@ -5,6 +5,7 @@
+ #include "brillo/udev/utils.h"
+ 
+ #include <memory>
++#include <cstring>
+ 
+ namespace brillo {
+ 
