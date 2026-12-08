@@ -1,0 +1,10 @@
+--- a/brillo/syslog_logging.cc
++++ b/brillo/syslog_logging.cc
+@@ -6,6 +6,7 @@
+ #include <syslog.h>
+ #include <unistd.h>
+ 
++#include <cstring>
+ #include <mutex>  // NOLINT(build/c++11)
+ #include <string>
+ #include <utility>

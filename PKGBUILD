@@ -12,11 +12,43 @@ arch=('x86_64')
 url='https://chromium.googlesource.com/chromiumos/platform2/+/HEAD/libbrillo/'
 license=('BSD-3-Clause')
 depends=('cros-libchrome' 'cros-system-api' 'cros-minijail' 'cros-vboot-reference' 'cros-rootdev' 'curl' 'dbus' 'glib2' 'grpc' 'libusb' 'openssl' 'protobuf' 'systemd-libs')
-makedepends=('cros-common-mk' 'cros-dbus-bindings' 'cros-modp_b64' 'cros-perfetto' 'cros-protofiles' 'dbus-c++' 'gn' 'ninja' 'clang' 'lld')
+makedepends=('cros-common-mk' 'cros-dbus-bindings' 'cros-modp_b64' 'cros-perfetto' 'cros-perfetto-sdk' 'cros-protofiles' 'dbus-c++' 'modemmanager' 'go' 'protoc-gen-go' 'gn' 'ninja' 'clang' 'lld')
 source=(
-    'libbrillo::git+https://chromium.googlesource.com/chromiumos/platform2#branch=main'
+    'mm-mobile-error.xml'
+    'mm-serial-error.xml'
+    'org.freedesktop.DBus.Properties.xml'
+    'org.freedesktop.ModemManager.Modem.Cdma.xml'
+    'org.freedesktop.ModemManager.Modem.Firmware.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Card.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Contacts.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Network.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.SMS.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Ussd.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.xml'
+    'org.freedesktop.ModemManager.Modem.Simple.xml'
+    'org.freedesktop.ModemManager.Modem.Time.xml'
+    'org.freedesktop.ModemManager.Modem.xml'
+    'org.freedesktop.ModemManager.xml'
+    'libbrillo::git+https://chromium.googlesource.com/chromiumos/platform2#commit=52f7b03c6233a4a9a65a3462019430c9f68cee9c'
 )
-sha256sums=('SKIP')
+sha256sums=(
+    'e561a72fe4378ac0f86bb3195da7b373a122d9988cec8d2474454c0f53e79c46'
+    'b0e6ed5ce02bf8bd1c184004fcc3e1dea77728b8ccb71d800b71466a6fac3279'
+    '9883e93a2e4e13a788847ec557544d57ed1414bbf421607ed00f86fe7e8c8126'
+    '0aa7d21dea69b3482c4855229648fc1dd1d9187856b5fcd3dbd8d33d0536da59'
+    'f69801d90370fc2c31a9d4f616baeeb633b09dbe16c9abab7b1a87395b3feb73'
+    'a34da1d3195281916fb63ea3e9586b02f71d94e27ec5f323e4ef9eac7af985e5'
+    '2affce00f3e33754d27519a75e66e279669b2ab9277ccf94da385633254f2a95'
+    '5180389df0d54f59d726d83619e2a09fac6d2743049093e30ee8ad1b3c1c342f'
+    'c4db517c6c24fefb548da7f8424e61a67be15b78f182933da2e8b026b36fbaad'
+    '36e432287b2bafbe89768901384cc1cf88fed648db27f5f7a5067f8a338bffb9'
+    '6cfeb4116973d6a8269058a37897b76b29b6ec6569fa8f413e34645b4adac022'
+    '97d63e1f2eccdfe6a7811a9290fd08a4bc7e7e34e0cd4f8ee3b32c99bfce5ea4'
+    '7f1bd073ee080535b6fa7f13c2f6052d97885f9ec9ed5db653917c43a415e654'
+    'ff0da13c589d98d250e80ad24dcdc335d0de9232fdfb037ac2540449f7ecb8e5'
+    '512923b1cac3025fe3bfa43c0681f25cb286101463de23e7b66e77923c9f98b7'
+    'SKIP'
+)
 
 _local_src_dir=""
 
@@ -41,6 +73,7 @@ _patch_sources=(
     '0004-fix-blkdev-utils-limits.patch'
     '0005-fix-proto-file-io-include-order.patch'
     '0006-proto-library-gni-public-headers.patch'
+    '0007-fix-syslog-logging-cstring.patch'
 )
 _patch_sha256sums=(
     'e8f1dbf536c2c8466717a7888146751d74ab11653bd910d81c7f4183f85772ba'
@@ -49,15 +82,47 @@ _patch_sha256sums=(
     'a9c5957135de5b9c5a31e619b772d22c63891d33843e0fa93cfb177a22455ae8'
     '98916679de31ecd9c148d80476047c7efe5c67d2ab2411ade68f8f1ba1293e60'
     '63809be673dd790d91ccdfc5d49362fcc69b5f93110cf58b6e002d2eab095041'
+    'f2011ddcd02408189a8022ba14d84a0c06dcdea541c939fb057c415746c40ba5'
 )
 source=(
-    'libbrillo::git+https://chromium.googlesource.com/chromiumos/platform2#branch=main'
+    'mm-mobile-error.xml'
+    'mm-serial-error.xml'
+    'org.freedesktop.DBus.Properties.xml'
+    'org.freedesktop.ModemManager.Modem.Cdma.xml'
+    'org.freedesktop.ModemManager.Modem.Firmware.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Card.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Contacts.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Network.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.SMS.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.Ussd.xml'
+    'org.freedesktop.ModemManager.Modem.Gsm.xml'
+    'org.freedesktop.ModemManager.Modem.Simple.xml'
+    'org.freedesktop.ModemManager.Modem.Time.xml'
+    'org.freedesktop.ModemManager.Modem.xml'
+    'org.freedesktop.ModemManager.xml'
+    'libbrillo::git+https://chromium.googlesource.com/chromiumos/platform2#commit=52f7b03c6233a4a9a65a3462019430c9f68cee9c'
     "${_patch_sources[@]}"
 )
 sha256sums=(
+    'e561a72fe4378ac0f86bb3195da7b373a122d9988cec8d2474454c0f53e79c46'
+    'b0e6ed5ce02bf8bd1c184004fcc3e1dea77728b8ccb71d800b71466a6fac3279'
+    '9883e93a2e4e13a788847ec557544d57ed1414bbf421607ed00f86fe7e8c8126'
+    '0aa7d21dea69b3482c4855229648fc1dd1d9187856b5fcd3dbd8d33d0536da59'
+    'f69801d90370fc2c31a9d4f616baeeb633b09dbe16c9abab7b1a87395b3feb73'
+    'a34da1d3195281916fb63ea3e9586b02f71d94e27ec5f323e4ef9eac7af985e5'
+    '2affce00f3e33754d27519a75e66e279669b2ab9277ccf94da385633254f2a95'
+    '5180389df0d54f59d726d83619e2a09fac6d2743049093e30ee8ad1b3c1c342f'
+    'c4db517c6c24fefb548da7f8424e61a67be15b78f182933da2e8b026b36fbaad'
+    '36e432287b2bafbe89768901384cc1cf88fed648db27f5f7a5067f8a338bffb9'
+    '6cfeb4116973d6a8269058a37897b76b29b6ec6569fa8f413e34645b4adac022'
+    '97d63e1f2eccdfe6a7811a9290fd08a4bc7e7e34e0cd4f8ee3b32c99bfce5ea4'
+    '7f1bd073ee080535b6fa7f13c2f6052d97885f9ec9ed5db653917c43a415e654'
+    'ff0da13c589d98d250e80ad24dcdc335d0de9232fdfb037ac2540449f7ecb8e5'
+    '512923b1cac3025fe3bfa43c0681f25cb286101463de23e7b66e77923c9f98b7'
     'SKIP'
     "${_patch_sha256sums[@]}"
 )
+
 case "${_local_src_dir}" in
     ?*)
         source=("${_patch_sources[@]}")
@@ -68,7 +133,14 @@ esac
 _src_root() {
     local src_dir
     _resolve_local_src
-    src_dir="${_local_src_dir:-${srcdir}/libbrillo}"
+    if [[ -n "${_local_src_dir}" ]]; then
+        src_dir="${_local_src_dir}"
+    elif [[ -d "${srcdir}/libbrillo/libbrillo" ]]; then
+        # CI clones platform2; the package root is the libbrillo subdirectory.
+        src_dir="${srcdir}/libbrillo/libbrillo"
+    else
+        src_dir="${srcdir}/libbrillo"
+    fi
     printf '%s\n' "${src_dir}"
 }
 
@@ -81,6 +153,7 @@ prepare() {
     cp -a --no-preserve=ownership -- "${src_dir}" "${srcdir}/work"
     cd "${srcdir}/work"
 
+
     local _p
     for _p in \
         0001-fix-string-utils-cstdint.patch \
@@ -88,7 +161,8 @@ prepare() {
         0003-fix-udev-utils-cstring.patch \
         0004-fix-blkdev-utils-limits.patch \
         0005-fix-proto-file-io-include-order.patch \
-        0006-proto-library-gni-public-headers.patch; do
+        0006-proto-library-gni-public-headers.patch \
+        0007-fix-syslog-logging-cstring.patch; do
         test -f "${srcdir}/${_p}" || cp -f "${startdir}/${_p}" "${srcdir}/"
     done
     patch -Np1 -i "${srcdir}/0001-fix-string-utils-cstdint.patch"
@@ -96,6 +170,7 @@ prepare() {
     patch -Np1 -i "${srcdir}/0003-fix-udev-utils-cstring.patch"
     patch -Np1 -i "${srcdir}/0004-fix-blkdev-utils-limits.patch"
     patch -Np1 -i "${srcdir}/0005-fix-proto-file-io-include-order.patch"
+    patch -Np1 -i "${srcdir}/0007-fix-syslog-logging-cstring.patch"
     rm -rf "${srcdir}/work.pristine"
     cp -a --no-preserve=ownership "${srcdir}/work" "${srcdir}/work.pristine"
     chmod -R a-w "${srcdir}/work"
@@ -103,6 +178,10 @@ prepare() {
 
 build() {
     cd "${srcdir}/work"
+    # Upstream relies on transitive <cstring>/<cstdint> includes that modern
+    # libstdc++ no longer provides.
+    export CXXFLAGS="${CXXFLAGS:-} -include cstring -include cstdint"
+    export CFLAGS="${CFLAGS:-} -include string.h -include stdint.h"
     local _cmk="${srcdir}/cros-common-mk"
     rm -rf "${_cmk}"
     cp -a /usr/share/cros-common-mk "${_cmk}"
